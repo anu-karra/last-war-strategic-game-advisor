@@ -1,4 +1,4 @@
-# Centris Career Challenge — Last War: Survival Strategic Advisor
+# Last War: Strategic Advisor
 
 An AI-powered, multilingual strategic decision-support web application built for **Last War: Survival**. Rather than acting as a generic chatbot, the system evaluates player questions and in-game screenshots against a versioned, evidence-graded knowledge base in PostgreSQL (`pgvector`) to deliver timing-aware strategic advice across spending pathways in **English (`en`)**, **Spanish (`es`)**, **Portuguese (`pt`)**, and **Korean (`ko`)**.
 
@@ -22,7 +22,7 @@ An AI-powered, multilingual strategic decision-support web application built for
 
 ## 2. Repository Structure
 
-    centris-career-challenge/
+    last-war-strategic-advisor/
     ├── backend/                     # Python + FastAPI + PostgreSQL (pgvector)
     │   ├── app/
     │   │   ├── main.py              # FastAPI entrypoint, CORS, rate limiting, static UI mount

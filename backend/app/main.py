@@ -12,7 +12,7 @@ from app.api import v1_advise, v1_admin
 limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 
 app = FastAPI(
-    title="Centris Mobile War Game Strategic Advisor API",
+    title="Last War: Strategic Advisor API",
     version="1.0.0",
     description="Multilingual, evidence-graded decision support API for Last War: Survival.",
 )
