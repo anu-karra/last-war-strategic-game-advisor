@@ -1,5 +1,8 @@
-from fastapi import FastAPI, Request
+from pathlib import Path
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -11,7 +14,7 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 app = FastAPI(
     title="Centris Mobile War Game Strategic Advisor API",
     version="1.0.0",
-    description="Multilingual, evidence-graded decision support API for mobile strategy games.",
+    description="Multilingual, evidence-graded decision support API for Last War: Survival.",
 )
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -34,3 +37,11 @@ def health_check():
 
 app.include_router(v1_advise.router)
 app.include_router(v1_admin.router)
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+if FRONTEND_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+
+    @app.get("/")
+    def serve_frontend():
+        return FileResponse(str(FRONTEND_DIR / "index.html"))
