@@ -1,0 +1,10 @@
+{
+  "total_requests": 32,
+  "concurrency": 8,
+  "success_count": 32,
+  "total_duration_sec": 323.368,
+  "throughput_rps": 0.1,
+  "latency_p50_ms": 76880.18,
+  "latency_p95_ms": 99093.75,
+  "latency_max_ms": 114515.3
+}
