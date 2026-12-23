@@ -3,96 +3,125 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from app.db.session import SessionLocal, init_db
+from sqlalchemy import text
+from app.db.session import SessionLocal, engine, init_db
 from app.models.domain import KnowledgeEntry, GlossaryTerm, EvidenceTier
 from app.services.embeddings import embed_text
 
-INITIAL_GLOSSARY = [
+LAST_WAR_GLOSSARY = [
     {"term_key": "building_hq", "category": "building", "en": "Headquarters (HQ)", "es": "Cuartel General (CG)", "pt": "Quartel-General (QG)", "ko": "본부 (HQ)"},
-    {"term_key": "item_universal_speedup", "category": "item", "en": "Universal Speed-up", "es": "Acelerador Universal", "pt": "Acelerador Universal", "ko": "범용 가속"},
-    {"term_key": "item_hero_shard_ur", "category": "item", "en": "UR Hero Shard", "es": "Fragmento de Héroe UR", "pt": "Fragmento de Herói UR", "ko": "UR 영웅 조각"},
-    {"term_key": "event_arms_race", "category": "event", "en": "Arms Race / Daily Preparation", "es": "Carrera Armamentista", "pt": "Corrida Armamentista", "ko": "군비 경쟁"},
-    {"term_key": "event_alliance_duel", "category": "event", "en": "Alliance Duel (VS)", "es": "Duelo de Alianzas (VS)", "pt": "Duelo de Alianzas (VS)", "ko": "연맹 대결 (VS)"},
-    {"term_key": "currency_diamonds", "category": "currency", "en": "Diamonds / Gems", "es": "Diamantes", "pt": "Diamantes", "ko": "다이아몬드"},
-    {"term_key": "mechanic_vip_level", "category": "mechanic", "en": "VIP Level", "es": "Nivel VIP", "pt": "Nível VIP", "ko": "VIP 등급"},
+    {"term_key": "hero_kimberly", "category": "hero", "en": "Kimberly", "es": "Kimberly", "pt": "Kimberly", "ko": "킴벌리"},
+    {"term_key": "hero_murphy", "category": "hero", "en": "Murphy", "es": "Murphy", "pt": "Murphy", "ko": "머피"},
+    {"term_key": "hero_williams", "category": "hero", "en": "Williams", "es": "Williams", "pt": "Williams", "ko": "윌리엄스"},
+    {"term_key": "hero_marshall", "category": "hero", "en": "Marshall", "es": "Marshall", "pt": "Marshall", "ko": "마샬"},
+    {"term_key": "hero_dva", "category": "hero", "en": "DVA", "es": "DVA", "pt": "DVA", "ko": "DVA"},
+    {"term_key": "hero_tesla", "category": "hero", "en": "Tesla", "es": "Tesla", "pt": "Tesla", "ko": "테슬라"},
+    {"term_key": "event_vs_duel", "category": "event", "en": "Alliance Duel (VS)", "es": "Duelo de Alianzas (VS)", "pt": "Duelo de Alianzas (VS)", "ko": "연맹 대결 (VS)"},
+    {"term_key": "event_arms_race", "category": "event", "en": "Arms Race", "es": "Carrera Armamentista", "pt": "Corrida Armamentista", "ko": "군비 경쟁"},
+    {"term_key": "item_ur_shard", "category": "item", "en": "UR Hero Shard", "es": "Fragmento de Héroe UR", "pt": "Fragmento de Herói UR", "ko": "UR 영웅 조각"},
+    {"term_key": "item_valor_badge", "category": "item", "en": "Valor Badge", "es": "Insignia de Valor", "pt": "Insígnia de Valor", "ko": "용맹 훈장"},
+    {"term_key": "tech_special_forces", "category": "tech", "en": "Special Forces (T10 Troops)", "es": "Fuerzas Especiales (Tropas T10)", "pt": "Forças Especiais (Tropas T10)", "ko": "특수 부대 (T10 병종)"},
 ]
 
-INITIAL_KNOWLEDGE = [
+LAST_WAR_KNOWLEDGE = [
     {
-        "topic_slug": "speedup-usage-timing",
-        "title": "Save Speed-ups for Alliance Duel & Arms Race Scoring Windows",
+        "topic_slug": "last-war-vs-duel-schedule",
+        "title": "Last War Alliance Duel (VS) 6-Day Optimal Resource Timing",
         "content": (
-            "Universal, construction, and research speed-ups yield double value when spent during active "
-            "Alliance Duel (VS) daily themes and overlapping 4-hour Arms Race windows. Spending speed-ups "
-            "outside scoring windows forfeits milestone chests containing UR shards and Diamonds. "
-            "Free-to-play and budget players should hoard speed-ups until both windows align."
+            "In Last War: Survival, Alliance Duel (VS) awards points strictly by daily theme: "
+            "Day 1 (Radar Training — save radar tasks from Sunday), Day 2 (Base Expansion — building upgrades & construction speed-ups), "
+            "Day 3 (Age of Science — tech research & Valor Badges), Day 4 (Train Heroes — Hero EXP, UR Hero Shards, skill medals, recruitment tickets), "
+            "Day 5 (Total Mobilization — troop training & remaining speed-ups), Day 6 (Enemy Buster — PvP & healing). "
+            "Never spend UR Hero Shards on Day 1–3 or construction speed-ups outside Day 2 unless an Arms Race window requires a small top-off."
         ),
         "evidence_tier": EvidenceTier.VERIFIED_MECHANIC,
         "season_tag": "All",
-        "game_version": "1.0",
-        "source_reference": "In-game Event Rules & Point Table",
+        "game_version": "Latest",
+        "source_reference": "Last War In-Game VS Alliance Duel Rules",
     },
     {
-        "topic_slug": "diamond-spending-priority",
-        "title": "Optimal Diamond Allocation: VIP Level vs. Direct Resource Purchases",
+        "topic_slug": "last-war-squad-synergy-tank-air",
+        "title": "Last War Squad 1 Composition: 5-Tank Synergy & Kimberly Carry Priority",
         "content": (
-            "For Free-to-Play and Budget-Conscious players, spending Diamonds to reach key VIP milestones "
-            "(unlocking permanent daily UR shards and construction/research speed buffs) provides higher "
-            "compounding ROI than buying raw resources or standard speed-ups from the shop. High-budget "
-            "players can additionally purchase discounted VIP weekly packs and limited event stamina."
-        ),
-        "evidence_tier": EvidenceTier.TESTED_STRATEGY,
-        "season_tag": "All",
-        "game_version": "1.0",
-        "source_reference": "Community Progression Benchmark Log",
-    },
-    {
-        "topic_slug": "hq-rush-vs-maxing",
-        "title": "HQ Rush Strategy vs. Maxing All Buildings Per Tier",
-        "content": (
-            "Rushing Headquarters (HQ) prerequisites unlocks higher-tier troops, larger march capacity, "
-            "and scaled chest rewards from events. Upgrading non-prerequisite resource buildings past "
-            "level 15 before reaching key HQ breakpoints slows combat power progression. Pause rushing "
-            "only when tech research or hero gear falls behind server PvP averages."
+            "Running 5 heroes of the same troop type grants a +20% HP, Attack, and Defense squad buff. "
+            "For Free-to-Play and Budget-Conscious players in Pre-Season and Season 1, a pure Tank Squad 1 "
+            "(Murphy + Williams front row; Kimberly + Marshall + Stetmann/Mason back row) is optimal. "
+            "Prioritize pushing Kimberly to 4-star and 5-star first with Universal UR Hero Shards before spreading shards to supports. "
+            "Higher-budget players often pivot to a 5-Aircraft squad (DVA, Carlie, Lucius, Morrison, Schuyler) to counter Tank squads in PvP."
         ),
         "evidence_tier": EvidenceTier.TESTED_STRATEGY,
         "season_tag": "Pre-Season & Season 1",
-        "game_version": "1.0",
-        "source_reference": "Multi-Server Progression Analysis",
+        "game_version": "Latest",
+        "source_reference": "Last War Troop Type Bonus & PvP Counter Matrix",
     },
     {
-        "topic_slug": "rumored-lucky-pull-timing",
-        "title": "Unverified Rumor: Pulling Hero Recruitment Tickets at Server Reset",
+        "topic_slug": "last-war-hq30-t10-bottleneck",
+        "title": "HQ 30 Rush & Special Forces T10 Gold/Valor Badge Bottleneck",
         "content": (
-            "Some players claim pulling 10x hero recruitment tickets immediately after daily server reset "
-            "increases UR drop rates. Drop rate tables are fixed server-side per banner; there is no "
-            "verified evidence that pull timing alters RNG probability. Only wait if a Recruitment Event "
-            "grants milestone points for ticket usage."
+            "Rushing Headquarters (HQ) toward HQ 27 (T9 troops) and HQ 30 unlocks level-tied resource chests and higher troop tiers. "
+            "However, unlocking T10 troops in the Special Forces tech tree requires massive amounts of Gold and Valor Badges "
+            "for the bottom 4 nodes (Morale, Protection, HP, Attack to Lv.10). "
+            "Avoid wasting Gold on non-prerequisite buildings after HQ 24, and prioritize Alliance Duel research tech first to double VS chest rewards."
+        ),
+        "evidence_tier": EvidenceTier.VERIFIED_MECHANIC,
+        "season_tag": "All",
+        "game_version": "Latest",
+        "source_reference": "Last War Tech Tree & HQ Prerequisite Table",
+    },
+    {
+        "topic_slug": "last-war-diamond-vip-priority",
+        "title": "Diamond Spending Priority: VIP 10/11/12 vs. Shop Traps",
+        "content": (
+            "In Last War, spending Diamonds to reach VIP 10 (1 daily Universal UR Shard), VIP 11, and VIP 12 (2 daily UR Shards) "
+            "and buying out the VIP Shop weekly discounts (UR Shards, speed-ups, stamina) is the highest-ROI use of Diamonds. "
+            "Avoid spending Diamonds on raw Food/Iron/Gold packs or full-price speed-ups in the regular store."
+        ),
+        "evidence_tier": EvidenceTier.TESTED_STRATEGY,
+        "season_tag": "All",
+        "game_version": "Latest",
+        "source_reference": "Last War VIP Tier Perks & Weekly Shop Analysis",
+    },
+    {
+        "topic_slug": "last-war-season1-virus-resistance",
+        "title": "Season 1 Crimson Plague: Virus Resistance & Protein Farm Priority",
+        "content": (
+            "During Season 1, capturing higher-level cities and mutated zombies is gated by Virus Resistance rather than raw squad power. "
+            "Upgrading Protein Farms and the Virus Research Institute takes priority over standard base buildings early in Season 1, "
+            "as insufficient Virus Resistance applies a heavy damage penalty regardless of troop tier."
+        ),
+        "evidence_tier": EvidenceTier.VERIFIED_MECHANIC,
+        "season_tag": "Season 1",
+        "game_version": "Season 1",
+        "source_reference": "Last War Season 1 Crimson Plague Mechanics",
+    },
+    {
+        "topic_slug": "last-war-rumored-recruitment-reset",
+        "title": "Unverified Rumor: Saving Hero Recruitment Tickets for Server Reset RNG",
+        "content": (
+            "Community chat sometimes claims pulling 10x Hero Recruitment Tickets right at daily reset increases UR hero odds. "
+            "Gacha rates are fixed server-side; pull timing has zero verified effect on drop rates. "
+            "Only hold Hero Recruitment Tickets until Day 4 (Train Heroes) of Alliance Duel (VS) to earn VS milestone points."
         ),
         "evidence_tier": EvidenceTier.UNVERIFIED_CLAIM,
         "season_tag": "All",
-        "game_version": "1.0",
-        "source_reference": "Published Gacha Probability Disclosure",
+        "game_version": "Latest",
+        "source_reference": "Last War Tavern Probability Disclosure",
     },
 ]
 
 def run_ingestion():
     init_db()
+    with engine.begin() as conn:
+        conn.execute(text("TRUNCATE TABLE knowledge_entries, glossary_terms"))
     db = SessionLocal()
     try:
-        for item in INITIAL_GLOSSARY:
-            exists = db.query(GlossaryTerm).filter_by(term_key=item["term_key"]).first()
-            if not exists:
-                db.add(GlossaryTerm(**item))
-
-        for entry in INITIAL_KNOWLEDGE:
-            exists = db.query(KnowledgeEntry).filter_by(topic_slug=entry["topic_slug"]).first()
-            if not exists:
-                vector = embed_text(f"{entry['title']}\n{entry['content']}")
-                db.add(KnowledgeEntry(**entry, embedding=vector))
-
+        for item in LAST_WAR_GLOSSARY:
+            db.add(GlossaryTerm(**item))
+        for entry in LAST_WAR_KNOWLEDGE:
+            vector = embed_text(f"{entry['title']}\n{entry['content']}")
+            db.add(KnowledgeEntry(**entry, embedding=vector))
         db.commit()
-        print(f"Ingested {len(INITIAL_GLOSSARY)} glossary terms and {len(INITIAL_KNOWLEDGE)} knowledge entries!")
+        print(f"Ingested {len(LAST_WAR_GLOSSARY)} Last War glossary terms and {len(LAST_WAR_KNOWLEDGE)} Last War knowledge entries!")
     finally:
         db.close()
 
