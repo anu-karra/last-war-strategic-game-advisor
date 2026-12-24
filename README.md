@@ -49,7 +49,15 @@ An AI-powered, multilingual strategic decision-support web application built for
 
 ## 3. Quick Start (Local Setup & Testing)
 
-1. **Configure Environment:** Copy `backend/.env` with your PostgreSQL (`pgvector`) `DATABASE_URL` and `JWT_SECRET`.
+0. **Clone & Enter Repository:**
+   ```bash
+   git clone https://github.com/anu-karra/last-war-strategic-game-advisor.git
+   cd last-war-strategic-game-advisor
+   ```
+1. **Configure Environment:** Copy the template and add your PostgreSQL (`pgvector`) URL:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
 2. **Install Dependencies & Seed Knowledge Base:**
    ```bash
    cd backend
