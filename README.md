@@ -4,19 +4,19 @@ An AI-powered, multilingual strategic decision-support web application built for
 
 ---
 
-## 1. Core Capabilities & Rubric Alignment
+## 1. Core Capabilities
 
-- **Strategic Accuracy & Evidence Quality (30%):** Grades every retrieved knowledge entry across 4 reliability tiers (*verified_mechanic*, *tested_strategy*, *emerging_hypothesis*, *unverified_claim*) and enforces season/patch version boundaries (*All*, *Pre-Season & Season 1*, *Season 1*).
-- **6-Part Decision Engine & Reasoning Architecture (20%):** Evaluates event timing (including recommending *no action yet* outside Alliance Duel VS / Arms Race scoring windows) and outputs:
+- **Strategic Accuracy & Evidence Quality:** Grades every retrieved knowledge entry across 4 reliability tiers (*verified_mechanic*, *tested_strategy*, *emerging_hypothesis*, *unverified_claim*) and enforces season/patch version boundaries (*All*, *Pre-Season & Season 1*, *Season 1*).
+- **6-Part Decision Engine & Reasoning Architecture:** Evaluates event timing (including recommending *no action yet* outside Alliance Duel VS / Arms Race scoring windows) and outputs:
   1. Recommended action
   2. Reasoning
   3. What to avoid
   4. Whether waiting helps
   5. Long-term implications across **Free-to-Play**, **Budget-Conscious**, and **High-Budget** pathways
   6. Missing player context to clarify
-- **Multilingual & Multimodal Understanding (15%):** Full UI, prompt, screenshot inspection, and canonical 4-language glossary support (`en`, `es`, `pt`, `ko`) keeping *Last War* heroes, items, and events consistent across languages.
-- **UX & Educational Effectiveness (15%):** Mobile-first responsive web interface with structured decision cards, screenshot upload, and an Admin Knowledge Base viewer.
-- **Scalability, Security & Engineering (15%):** Built on Python (FastAPI) + PostgreSQL (`pgvector`), complete with `pytest` integration tests, concurrency benchmarks, a 1,000,000-user capacity model, and a security/data-retention policy.
+- **Multilingual & Multimodal Understanding:** Full UI, prompt, screenshot inspection, and canonical 4-language glossary support (`en`, `es`, `pt`, `ko`) keeping *Last War* heroes, items, and events consistent across languages.
+- **UX & Educational Effectiveness:** Mobile-first responsive web interface with structured decision cards, screenshot upload, and an Admin Knowledge Base viewer.
+- **Scalability, Security & Engineering:** Built on Python (FastAPI) + PostgreSQL (`pgvector`), complete with `pytest` integration tests, concurrency benchmarks, a 1,000,000-user capacity model, and a security/data-retention policy.
 
 ---
 
