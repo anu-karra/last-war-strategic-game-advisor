@@ -13,3 +13,5 @@ pyjwt==2.10.1
 slowapi==0.1.9
 pytest==8.3.4
 httpx==0.28.1
+fastembed==0.10.0
+mlx-lm; sys_platform == 'darwin' and platform_machine == 'arm64'
