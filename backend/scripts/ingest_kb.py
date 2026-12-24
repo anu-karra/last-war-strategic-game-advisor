@@ -112,7 +112,7 @@ LAST_WAR_KNOWLEDGE = [
 def run_ingestion():
     init_db()
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE knowledge_entries, glossary_terms"))
+        conn.execute(text("DELETE FROM knowledge_entries")); conn.execute(text("DELETE FROM glossary_terms"))
     db = SessionLocal()
     try:
         for item in LAST_WAR_GLOSSARY:
