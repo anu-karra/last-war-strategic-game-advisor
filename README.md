@@ -65,3 +65,10 @@ An AI-powered, multilingual strategic decision-support web application built for
    pip install -r requirements.txt
    python3 scripts/ingest_kb.py
 
+
+4. **Launch the Web App & API Docs:**
+   ```bash
+   python3 -m uvicorn app.main:app --reload --port 8000
+   ```
+   - **Web App (Browser):** `http://127.0.0.1:8000`
+   - **Interactive API Docs:** `http://127.0.0`
