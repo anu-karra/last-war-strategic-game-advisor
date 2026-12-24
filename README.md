@@ -65,16 +65,16 @@ Rather than treating player queries as isolated single-step lookups, the decisio
 
 ## 4. Quick Start (Local Setup & Testing)
 
-0. **Clone & Enter Repository:**
+1. **Clone & Enter Repository:**
    ```bash
    git clone https://github.com/anu-karra/last-war-strategic-game-advisor.git
    cd last-war-strategic-game-advisor
    ```
-1. **Configure Environment:** Copy the template and add your PostgreSQL (`pgvector`) URL:
+2. **Configure Environment:** Copy the template and add your PostgreSQL (`pgvector`) URL:
    ```bash
    cp backend/.env.example backend/.env
    ```
-2. **Install Dependencies & Seed Knowledge Base:**
+3. **Install Dependencies & Seed Knowledge Base:**
    ```bash
    cd backend
    python3 -m venv .venv && source .venv/bin/activate
