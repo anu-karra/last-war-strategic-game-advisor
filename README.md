@@ -20,7 +20,23 @@ An AI-powered, multilingual strategic decision-support web application built for
 
 ---
 
-## 2. Repository Structure
+## 2. Game-Theory & Strategic Optimization Framework
+
+Rather than treating player queries as isolated single-step lookups, the decision engine models *Last War: Survival* as a **multi-period resource-allocation game** with asymmetric budgets, periodic event multipliers, and cyclic unit counters:
+
+1. **Intertemporal Optimization (Time as a Strategic Multiplier):**
+   - Evaluates actions across weekly **Alliance Duel (VS)** daily themes (Day 1 Radar, Day 2 Base Expansion, Day 3 Age of Science, Day 4 Train Heroes, Day 5 Total Mobilization, Day 6 Enemy Buster) and overlapping 4-hour **Arms Race** windows.
+   - Explicitly recommends *taking no immediate action* whenever future event milestone payoffs ($M_{\text{event}}$) outweigh the opportunity cost of delaying an upgrade ($C_{\text{delay}}$).
+2. **Asymmetric Budget Equilibria:**
+   - **Free-to-Play ($B = 0$):** Solves scarcity via concentrated carry investment (funneling Universal UR Shards into **Kimberly** inside a 5-Tank squad for the +20% faction buff) and compounding Diamond ROI (**VIP 10–12**).
+   - **Budget-Conscious:** Optimizes threshold arbitrage around high-leverage battle/monthly passes and final event milestone chests.
+   - **High-Budget:** Shifts focus to late-game binding bottlenecks (**Gold & Valor Badges** for Special Forces T10 troops) and server metagame counter-positioning.
+3. **Metagame Counter Triangle & Binding Constraints:**
+   - Models the cyclic combat advantage (**Aircraft > Tank > Missile > Aircraft**) alongside season-specific progression gates (such as **Virus Resistance** in Season 1: *Crimson Plague*).
+4. **Evidence-Weighted Payoff Grounding:**
+   - Separates verified game mechanics (`verified_mechanic`) from unverified community rumors (`unverified_claim`, such as server-reset gacha superstitions) so expected-value calculations remain grounded in actual game rules.
+
+## 3. Repository Structure
 
     last-war-strategic-advisor/
     ├── backend/                     # Python + FastAPI + PostgreSQL (pgvector)
@@ -47,7 +63,7 @@ An AI-powered, multilingual strategic decision-support web application built for
 
 ---
 
-## 3. Quick Start (Local Setup & Testing)
+## 4. Quick Start (Local Setup & Testing)
 
 0. **Clone & Enter Repository:**
    ```bash
